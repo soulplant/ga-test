@@ -8,25 +8,33 @@
       gtag('config', 'G-CK4G7QRK41');
 </script>
 
-Hello
-
+<table>
+  <tr><td><label for="object_id">ObjectID</label></td><td><input id="object_id" /></td></tr>
+  <tr><td><label for="price">Price</label></td><td><input id="price" /></td></tr>
+</table>
 <button id="button">Purchase</button>
 
 <a href="./">Home</a>
 
 <script>
-  document.getElementById('button').addEventListener('click', e => {
-    gtag('event', 'purchase', {
+  var objectID = document.getElementById('object_id').value || 'obj2';
+  var price = document.getElementById('price').value || '3';
+
+  var params = {
       value: 9,
       currency: 'AUD',
       items: [{
-        item_id: 'obj2',
+        item_id: objectID,
         item_name: 'purchase from button',
         item_brand: 'algolia',
-        price: 3,
-        quantity: 3,
+        price: price,
+        quantity: 1,
       }],
-    });
+    };
+
+  document.getElementById('button').addEventListener('click', e => {
+    console.log('event', 'purchase', params);
+    gtag('event', 'asdf', params);
     console.log("purchase tracked");
   });
 </script>
